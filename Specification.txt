@@ -1,0 +1,207 @@
+我有一個需求請幫忙
+
+# 使用者管理系統 - 專案需求書
+
+## 1. 專案簡介
+本系統為一個 **Web Fullstack 練習專案**，目標是建立一個具備 **登入/註冊、使用者管理、角色權限控制** 的平台。  
+前端使用 React/Vite/Tailwind，後端使用 FastAPI + SQLAlchemy，資料庫採用 SQLite。
+
+---
+
+## 2. 系統功能需求
+
+### 2.1 使用者帳號管理
+- 註冊新帳號 (username, email, password, role)
+- 登入帳號並取得 JWT token
+- 登出功能 (清除 token)
+
+### 2.2 使用者資料管理
+- 取得使用者列表 (Admin 可見所有使用者，User 只能看到自己)
+- 編輯使用者資料 (Admin 可編輯所有，User 只能編輯自己)
+- 刪除使用者 (僅限 Admin)
+
+### 2.3 角色與權限
+- **Admin**
+  - CRUD 所有使用者
+  - 管理角色分配
+- **User**
+  - 只能存取與編輯自己的資料
+  - 無法刪除其他使用者
+
+---
+
+## 3. 系統架構
+
+### 3.1 Backend 專案結構
+backend/
+├── app/
+│   ├── __init__.py
+│   ├── core/
+│   │   ├── __init__.py
+│   │   └── config.py              # 配置管理（環境變量、應用設置）
+│   ├── db/
+│   │   ├── __init__.py
+│   │   └── database.py            # 數據庫連接、SessionLocal、get_db()
+│   ├── models/
+│   │   ├── __init__.py
+│   │   └── user.py                # SQLAlchemy User ORM 模型
+│   ├── schemas/
+│   │   ├── __init__.py
+│   │   └── user.py                # Pydantic 驗證模型
+│   ├── repositories/
+│   │   ├── __init__.py
+│   │   └── user_repository.py     # 數據持久層操作
+│   ├── services/
+│   │   ├── __init__.py
+│   │   └── user_service.py        # 業務邏輯層
+│   └── api/
+│       ├── __init__.py
+│       └── endpoints/
+│           ├── __init__.py
+│           └── user.py            # User API 路由
+├── main.py                         # FastAPI 應用入口
+├── requirements.txt                # Python 依賴
+├── .env                            # 環境變量
+└── .gitignore
+
+
+### 3.2 Backend 技術棧
+- **FastAPI** (0.121.2) → Web 框架
+- **Uvicorn** (0.38.0) → ASGI server
+- **SQLAlchemy** (2.0.44) → ORM
+- **SQLite** → 資料庫
+- **Pydantic[email]** (2.12.4) → 資料驗證
+- **Pydantic-settings** (2.12.0) → 配置管理
+- **python-dotenv** (1.0.0) → 環境變量載入
+
+### 3.3 資料庫 Schema
+**User Table**
+- `id` (Integer, Primary Key, Auto Increment)
+- `username` (String, unique)
+- `email` (String, unique)
+- `password` (String, bcrypt 加密)
+- `role` (Enum: Admin/User)
+- `created_at` (Datetime)
+
+---
+
+### 3.4 Frontend 專案結構
+frontend/
+├── src/
+│   ├── components/              # 可複用 UI 組件
+│   │   ├── UserForm.jsx        # 用戶表單組件
+│   │   └── UserList.jsx        # 用戶列表組件
+│   ├── pages/                   # 頁面級組件
+│   │   └── HomePage.jsx        # 主頁面
+│   ├── services/                # API 服務層
+│   │   ├── api.js              # Axios 實例配置
+│   │   └── userService.js      # User API 服務
+│   ├── hooks/                   # 自定義 Hooks
+│   │   └── useAsync.js         # 異步操作 Hook
+│   ├── context/                 # React Context 狀態管理
+│   │   └── UserContext.jsx     # User 全局狀態
+│   ├── App.jsx                  # 應用主組件
+│   ├── main.jsx                 # 應用入口
+│   └── index.css                # 全局樣式
+├── index.html                   # HTML 模板
+├── package.json                 # 依賴管理
+├── vite.config.js               # Vite 配置
+├── tailwind.config.js           # Tailwind 配置
+├── postcss.config.js            # PostCSS 配置
+└── .env                         # 環境變量
+
+
+### 3.5 Frontend 技術棧
+- **React 18 + Vite** → 前端框架與開發工具
+- **Axios** → API 呼叫
+- **React Context** → 全局狀態管理
+- **TailwindCSS** → UI 樣式
+- **PostCSS** → Tailwind 插件處理
+- **環境變數 (.env)** → API Base URL 等設定
+
+---
+
+## 4. 非功能性需求
+- **安全性**：密碼需加密儲存，JWT token 驗證必須安全
+- **可維護性**：程式碼需模組化，分層清晰 (API → Service → Repository → DB)
+- **一致性**：Tailwind utility classes 統一樣式
+- **擴充性**：未來可加入更多角色 (如 Manager、Guest)
+
+---
+
+## 5. 挑戰與進階功能
+- 前端 UI 權限控制 (React Router + Context/Redux)
+- 後端角色 Middleware
+- 使用者操作紀錄 (Audit Log)
+- 單元測試與整合測試 (pytest, React Testing Library)
+- Dark Mode 切換 (Tailwind 支援)
+
+---
+
+## 6. 專案交付物
+- 前端程式碼 (React/Vite/Tailwind)
+- 後端程式碼 (FastAPI/SQLAlchemy/SQLite)
+- 資料庫 Schema (SQLite)
+- README 文件 (安裝、啟動、環境變數設定、測試流程)
+
+
+## 7. 🔍 Backend 最佳實踐
+
+✅ **DO**:
+- 在 Service 層進行業務驗證
+- 使用 Pydantic 驗證所有輸入
+- 為 Repository 方法單元測試
+- 返回有意義的錯誤消息
+- 使用類型提示
+
+❌ **DON'T**:
+- 在 API 層放業務邏輯
+- 在 Repository 中進行驗證
+- 跳過數據驗證
+- 直接從 API 返回 ORM 模型
+- 使用全局狀態
+
+---
+
+## 📖 快速參考
+
+| 層級 | 文件位置 | 職責 | 示例 |
+|------|---------|------|------|
+| Core | `app/core/` | 配置管理 | Settings, env |
+| DB | `app/db/` | 數據庫連接 | engine, SessionLocal |
+| Model | `app/models/` | ORM 定義 | User, Post |
+| Schema | `app/schemas/` | 驗證模型 | UserCreate, UserResponse |
+| Repository | `app/repositories/` | 數據操作 | create, get, update, delete |
+| Service | `app/services/` | 業務邏輯 | 驗證、轉換、組合操作 |
+| API | `app/api/endpoints/` | HTTP 接口 | 路由、參數解析 |
+
+
+## 8. ✅ Frontend 最佳實踐
+
+✅ **DO**:
+- 分離業務邏輯和 UI
+- 使用 Context 避免 Props Drilling
+- 在 Service 層統一管理 API
+- 使用自定義 Hooks 複用邏輯
+- 添加 Loading 和 Error 狀態
+
+❌ **DON'T**:
+- 在組件中直接調用 API
+- 使用過深的組件嵌套
+- 硬編碼 API 端點
+- 跳過錯誤處理
+- 在渲染過程中進行副作用
+
+---
+
+## 📖 快速參考
+
+| 層級 | 文件位置 | 職責 | 示例 |
+|------|---------|------|------|
+| Service | `src/services/` | API 調用 | api.js, userService.js |
+| Hook | `src/hooks/` | 邏輯複用 | useAsync |
+| Context | `src/context/` | 全局狀態 | UserContext |
+| Component | `src/components/` | 可複用 UI | UserForm, UserList |
+| Page | `src/pages/` | 完整頁面 | HomePage |
+| App | `src/` | 應用入口 | App.jsx, main.jsx |
+

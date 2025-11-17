@@ -167,3 +167,27 @@ npm run dev
 ```
 
 歡迎進一步擴充並加入測試與更多角色。Happy coding!
+
+# 註冊 Admin
+$body = @{ username="admin"; email="admin@example.com"; password="Admin#123"; role="Admin" } | ConvertTo-Json
+Invoke-RestMethod http://localhost:8000/users/register -Method Post -ContentType 'application/json' -Body $body
+
+# 登入取得 Token
+$token = Invoke-RestMethod http://localhost:8000/users/login -Method Post -ContentType 'application/x-www-form-urlencoded' -Body "username=admin&password=Admin#123"
+$headers = @{ Authorization = "Bearer $($token.access_token)" }
+
+# 取得使用者列表（Admin 應為全部）
+Invoke-RestMethod http://localhost:8000/users -Headers $headers
+
+
+不推薦 也 沒效
+python .\main.py
+
+後端推薦用 Uvicorn 啟動 FastAPI，不建議直接執行
+
+# 方法一：直接用 venv 內 python
+.\.venv\Scripts\python -m uvicorn main:app --reload --port 8000
+
+# 方法二：Activate venv 後用短指令
+.\.venv\Scripts\Activate.ps1
+uvicorn main:app --reload --port 8000

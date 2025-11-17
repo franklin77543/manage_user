@@ -4,7 +4,7 @@ class Settings(BaseSettings):
     app_name: str = "User Management API"
     secret_key: str
     access_token_expire_minutes: int = 60
-    sqlite_path: str = "backend/app.db"
+    sqlite_path: str = "app.db"
     algorithm: str = "HS256"
 
     class Config:
