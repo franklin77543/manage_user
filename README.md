@@ -191,3 +191,9 @@ python .\main.py
 # 方法二：Activate venv 後用短指令
 .\.venv\Scripts\Activate.ps1
 uvicorn main:app --reload --port 8000
+
+# Admin
+username="admin"; email="admin@example.com"; password="Admin#123"; role="Admin"
+
+# Test Users
+Alice, alice@example.com, Alice#123, User
